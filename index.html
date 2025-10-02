@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Fatima ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="heart_favicon.png" type="image/png"> <!-- You'd need to create this favicon -->
+</head>
+<body>
+    <div class="container">
+        <div class="header-decoration top"></div>
+        <div class="header-decoration bottom"></div>
+
+        <h1 class="question">Are you mad at me?</h1>
+        
+        <div class="button-group">
+            <button class="action-button" id="yesButton">Yes</button>
+            <button class="action-button" id="noButton">No</button>
+        </div>
+
+        <div class="footer-toggles">
+            <div class="toggle-switch">
+                <input type="checkbox" id="dayNightToggle" class="toggle-input">
+                <label for="dayNightToggle" class="toggle-label"></label>
+                <span class="toggle-icon sun">☀️</span>
+                <span class="toggle-icon moon">🌙</span>
+            </div>
+            <div class="toggle-switch music-toggle">
+                <input type="checkbox" id="musicToggle" class="toggle-input" checked>
+                <label for="musicToggle" class="toggle-label"></label>
+                <span class="toggle-icon music-on">🎵</span>
+                <span class="toggle-icon music-off">🔇</span>
+            </div>
+            <!-- Background Music (will play on interaction for browser policies) -->
+            <audio id="backgroundMusic" loop>
+                <source src="romantic_music.mp3" type="audio/mpeg"> <!-- You need to provide this file -->
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

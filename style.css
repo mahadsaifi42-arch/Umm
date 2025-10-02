@@ -1,0 +1,244 @@
+:root {
+    --primary-bg-light: #fefcfb;
+    --secondary-bg-light: #fdf5f0;
+    --text-color-dark: #6a4a4a;
+    --accent-color-gold: #c79e6f;
+    --accent-color-rose: #b07c81;
+    --button-hover-bg: #e0d0c0;
+    --button-shadow: rgba(176, 124, 129, 0.4);
+    --border-color-light: #e0e0e0;
+
+    /* Dark Mode Variables (example, you'd define full palette) */
+    --primary-bg-dark: #3a323f;
+    --secondary-bg-dark: #4b414f;
+    --text-color-light: #f0e6e6;
+    --button-hover-dark: #6e5f6e;
+    --button-shadow-dark: rgba(220, 180, 185, 0.4);
+}
+
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--primary-bg-light);
+    color: var(--text-color-dark);
+    transition: background-color 0.5s ease, color 0.5s ease;
+    overflow: hidden; /* For floating elements */
+    position: relative;
+}
+
+/* Day/Night Mode */
+body.dark-mode {
+    background-color: var(--primary-bg-dark);
+    color: var(--text-color-light);
+}
+
+.container {
+    background-color: var(--secondary-bg-light);
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    padding: 40px 60px;
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    z-index: 1;
+    transition: background-color 0.5s ease;
+    border: 1px solid var(--border-color-light);
+}
+
+body.dark-mode .container {
+    background-color: var(--secondary-bg-dark);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.header-decoration {
+    position: absolute;
+    width: 100px; /* Adjust size as needed */
+    height: 100px;
+    background: url('decoration.png') no-repeat center center / contain; /* You need to create this image */
+    z-index: 0;
+    opacity: 0.6;
+}
+
+.header-decoration.top {
+    top: -30px;
+    left: -30px;
+    transform: rotate(10deg);
+}
+
+.header-decoration.bottom {
+    bottom: -30px;
+    right: -30px;
+    transform: rotate(190deg);
+}
+
+
+h1.question {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5em;
+    margin-bottom: 40px;
+    color: var(--accent-color-rose);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+body.dark-mode h1.question {
+    color: var(--text-color-light); /* Or a slightly different accent for dark mode */
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.action-button {
+    background-color: transparent;
+    border: 2px solid var(--accent-color-gold);
+    color: var(--text-color-dark);
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+    box-shadow: 0 4px 10px var(--button-shadow);
+    font-family: 'Open Sans', sans-serif;
+}
+
+body.dark-mode .action-button {
+    border-color: var(--text-color-light); /* Lighter border for dark mode */
+    color: var(--text-color-light);
+    box-shadow: 0 4px 10px var(--button-shadow-dark);
+}
+
+.action-button:hover {
+    background-color: var(--button-hover-bg);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 15px var(--button-shadow);
+}
+
+body.dark-mode .action-button:hover {
+    background-color: var(--button-hover-dark);
+    box-shadow: 0 6px 15px var(--button-shadow-dark);
+}
+
+.action-button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 5px var(--button-shadow);
+}
+
+/* Footer Toggles (Day/Night & Music) */
+.footer-toggles {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    margin: 0;
+    display: inline-block;
+}
+
+.toggle-input {
+    display: none;
+}
+
+.toggle-label {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-color-gold);
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.toggle-label::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.toggle-input:checked + .toggle-label {
+    background-color: var(--accent-color-rose); /* Darker for ON state */
+}
+
+.toggle-input:checked + .toggle-label::after {
+    transform: translateX(30px);
+}
+
+.toggle-icon {
+    position: absolute;
+    font-size: 1.2em;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none; /* Allows clicks to pass through to label */
+}
+
+.toggle-icon.sun { left: -30px; color: var(--accent-color-gold); }
+.toggle-icon.moon { right: -30px; color: #ccc; opacity: 0; } /* Hidden by default */
+.toggle-icon.music-on { left: -30px; color: var(--accent-color-rose); }
+.toggle-icon.music-off { right: -30px; color: #ccc; opacity: 0; }
+
+.toggle-input:checked ~ .toggle-label + .toggle-icon.moon,
+.toggle-input:checked ~ .toggle-label + .toggle-icon.music-off {
+    opacity: 1;
+}
+
+.toggle-input:checked ~ .toggle-label + .toggle-icon.sun,
+.toggle-input:checked ~ .toggle-label + .toggle-icon.music-on {
+    opacity: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 20px;
+        width: 95%;
+    }
+    h1.question {
+        font-size: 2.5em;
+        margin-bottom: 30px;
+    }
+    .button-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .action-button {
+        padding: 12px 30px;
+        font-size: 1.1em;
+        min-width: unset;
+        width: 80%; /* Make buttons full width on small screens */
+        margin: 0 auto;
+    }
+    .footer-toggles {
+        flex-direction: row;
+        gap: 15px;
+        bottom: 15px;
+    }
+    .header-decoration {
+        width: 70px;
+        height: 70px;
+    }
+}
